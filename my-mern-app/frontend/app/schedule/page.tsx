@@ -513,28 +513,47 @@ export default function AppointmentsPage() {
                             return (
                               <div key={`${room}-${time}`} className="min-h-[80px]">
                                 {appointment ? (
-                                  <Card
-                                    className="h-full cursor-pointer hover:shadow-md transition-shadow border-l-4 border-l-[#5B6EF5]"
-                                    // style={{
-                                    //   borderLeftColor: statusConfig[appointment.status].color.replace("bg-", "#"),
-                                    // }}
-                                    onClick={() => openEditDialog(appointment)}
-                                  >
-                                    <CardContent className="p-2">
-                                      <div className="space-y-1">
-                                        <p className="font-semibold text-xs truncate">{appointment.patientName}</p>
-                                        <p className="text-xs text-muted-foreground truncate">
-                                          <User className="inline h-3 w-3 mr-1" />
-                                          {appointment.doctorName}
-                                        </p>
-                                        {/* <Badge
-                                          className={`${statusConfig[appointment.status].color} text-white text-xs`}
-                                        >
-                                          {statusConfig[appointment.status].label}
-                                        </Badge> */}
-                                      </div>
-                                    </CardContent>
-                                  </Card>
+<Card
+  className="h-full cursor-pointer hover:shadow-xl transition-all duration-200 border-l-4 border-blue-800 bg-gradient-to-br from-[#5B6EF5] to-[#717fda] hover:from-[#4A5FE8] hover:to-[#3A4FD8] group overflow-hidden relative"
+  onClick={() => openEditDialog(appointment)}
+>
+  {/* Optional: Decorative background pattern */}
+  <div className="absolute inset-0 opacity-10">
+    <div className="absolute top-0 right-0 w-20 h-20 bg-white rounded-full -translate-y-10 translate-x-10" />
+    <div className="absolute bottom-0 left-0 w-16 h-16 bg-white rounded-full translate-y-8 -translate-x-8" />
+  </div>
+
+  <CardContent className="px-3 py-0 relative z-10">
+    <div className="space-y-2">
+      {/* Patient Name */}
+      <div className="flex items-start justify-between gap-2">
+        <p className="font-bold text-ml text-white truncate flex-1">
+          {appointment.patientName}
+        </p>
+        
+      </div>
+
+      {/* Doctor Info */}
+      <div className="flex items-center gap-1.5 text-white/90">
+        <User className="h-3.5 w-3.5 flex-shrink-0 text-white/80" />
+        <p className="text-ml truncate">{appointment.doctorName}</p>
+      </div>
+
+      {/* Time Info (if available) */}
+      {appointment.time && (
+        <div className="flex items-center gap-1.5 text-white/90">
+          <Clock className="h-3.5 w-3.5 flex-shrink-0 text-white/80" />
+          <p className="text-xs">{appointment.time}</p>
+        </div>
+      )}
+
+      {/* Hover indicator */}
+      <div className="pt-1.5 mt-1.5 border-t border-white/20 opacity-0 group-hover:opacity-100 transition-opacity">
+        <p className="text-xs text-white font-medium">View details →</p>
+      </div>
+    </div>
+  </CardContent>
+</Card>
                                 ) : (
                                   <Card
                                     className="h-full cursor-pointer hover:bg-muted/50 transition-colors border-dashed"
